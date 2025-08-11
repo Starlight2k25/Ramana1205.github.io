@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Countdown to Website</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 50px 0;
+      background: linear-gradient(-45deg, #ff4b2b, #ff416c, #1e90ff, #00f2fe);
+      background-size: 400% 400%;
+      animation: gradientMove 5s ease infinite;
+      font-family: Arial, sans-serif;}
+      
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+      </style>
+</head>
+<body>
+
+<div id="timer" style="font-size: 48px; text-align: center; margin-top: 20%;">3</div>
+
+<script>
+  let timeLeft = 3;
+  const timerElement = document.getElementById('timer');
+
+  // Show initial countdown
+  timerElement.textContent = timeLeft;
+
+  const countdown = setInterval(() => {
+    timeLeft--;
+    timerElement.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      // Redirect after countdown finishes
+      window.location.href = "RD1.html"; // Change to your website
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Name Form</title>
+<style>
+  body {
+      margin: 0;
+      padding: 50px 0;
+      background: linear-gradient(-45deg, #ff4b2b, #ff416c, #1e90ff, #00f2fe);
+      background-size: 400% 400%;
+      animation: gradientMove 5s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+  }
+  @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+  }
+  .form-container {
+      background: linear-gradient(90deg, #ff416c, #8e2de2);
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+  }
+  label {
+      color: white;
+      font-weight: bold;
+      font-size: 1.1em;
+  }
+  input[type="text"] {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 4px;
+      outline: none;
+      font-size: 1em;
+  }
+  button {
+      background: #28a745;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+  }
+  button:hover {
+      background: #218838;
+  }
+  /* Custom popup styles */
+  .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+  }
+  .popup {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 300px;
+      width: 100%;
+  }
+  .popup button {
+      background: #28a745;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+  <div class="form-container">
+    <label for="name">Name:-</label>
+    <input type="text" id="name" placeholder="Enter your name">
+    <button id="submitBtn">Submit</button>
+  </div>
+
+  <div id="popupContainer" style="display:none;"></div>
+
+  <script>
+    const popupContainer = document.getElementById('popupContainer');
+
+    function showPopup(message, redirect = false) {
+      popupContainer.innerHTML = `
+        <div class="popup-overlay">
+          <div class="popup">
+            <p>${message}</p>
+            <button id="okBtn">OK</button>
+          </div>
+        </div>
+      `;
+      popupContainer.style.display = 'block';
+
+      document.getElementById('okBtn').addEventListener('click', function(){
+        popupContainer.style.display = 'none';
+        if (redirect) {
+          window.location.href = 'reveal.html';
+        }
+      });
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', function(){
+      const nameValue = document.getElementById('name').value.trim();
+
+      if (nameValue === "") {
+        showPopup("Please enter your name");
+        return;
+      }
+
+      if (nameValue.toLowerCase() === "ramana") {
+        showPopup("Welcome Ramana", true);
+      } else {
+        showPopup("You are not Ramana, call Ramana");
+      }
+    });
+  </script>
+</body>
+</html>
+
